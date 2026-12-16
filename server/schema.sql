@@ -17,3 +17,4 @@ CREATE TABLE applications (
   notes TEXT,
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
+CREATE INDEX idx_applications_user_id ON applications(user_id);

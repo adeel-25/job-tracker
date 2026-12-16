@@ -1,10 +1,17 @@
-const jwt = require("jsonwebtoken");
 const router = require("express").Router();
 const bcrypt = require("bcryptjs");
+const jwt = require("jsonwebtoken");
+const rateLimit = require("express-rate-limit");
 const pool = require("../db");
 
+router.use(rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  message: { error: "Too many attempts. Try again in 15 minutes." },
+}));
+
 router.post("/signup", async (req, res) => {
-  const { email, password } = req.body;
+  const { email, password } = req.body ?? {};
   if (!email || !password || password.length < 8)
     return res.status(400).json({ error: "Email and 8+ character password required" });
 
@@ -23,7 +30,7 @@ router.post("/signup", async (req, res) => {
 });
 
 router.post("/login", async (req, res) => {
-  const { email, password } = req.body;
+  const { email, password } = req.body ?? {};
   if (!email || !password) return res.status(400).json({ error: "Email and password required" });
 
   try {
