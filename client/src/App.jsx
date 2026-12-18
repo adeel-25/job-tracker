@@ -1,3 +1,4 @@
+import Jobs from "./Jobs";
 import { useEffect, useState } from "react";
 import { api } from "./api";
 import AuthForm from "./AuthForm";
@@ -19,9 +20,11 @@ export default function App() {
 
   return (
     <main>
-      <h1>Job Tracker</h1>
-      <p>Logged in as {user.email}</p>
-      <button onClick={logout}>Log out</button>
+      <header className="top">
+        <h1>Job Tracker</h1>
+        <div>{user.email} <button onClick={logout}>Log out</button></div>
+      </header>
+      <Jobs />
     </main>
   );
 }
