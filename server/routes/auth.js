@@ -3,7 +3,6 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const { rateLimit } = require("express-rate-limit");
 const pool = require("../db");
-const auth = require("../middleware/auth");
 
 const cookieOptions = {
   httpOnly: true,
@@ -18,14 +17,13 @@ function startSession(res, user) {
 }
 
 // Not rate-limited: called often by the app
-router.get("/me", auth, async (req, res) => {
+router.get("/me", async (req, res) => {
   try {
-    const { rows } = await pool.query("SELECT id, email FROM users WHERE id = $1", [req.userId]);
-    if (!rows[0]) return res.status(401).json({ error: "Not logged in" });
-    res.json(rows[0]);
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ error: "Server error" });
+    const { userId } = jwt.verify(req.cookies?.token ?? "", process.env.JWT_SECRET, { algorithms: ["HS256"] });
+    const { rows } = await pool.query("SELECT id, email FROM users WHERE id = $1", [userId]);
+    res.json(rows[0] ?? null);
+  } catch {
+    res.json(null);
   }
 });
 
