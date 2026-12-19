@@ -11,8 +11,10 @@ A full-stack web app for tracking job applications: add, edit, and update status
 - Accessible UI: labeled forms, keyboard focus states, screen-reader-friendly errors
 
 ## Tech Stack
-**Frontend:** React, Vite · **Backend:** Node.js, Express · **Database:** PostgreSQL (Neon)
-**Hosting:** Vercel (frontend), Render (API), Neon (database)
+- **Frontend:** React, Vite
+- **Backend:** Node.js, Express
+- **Database:** PostgreSQL (Neon)
+- **Hosting:** Vercel (frontend), Render (API), Neon (database)
 
 ## Architecture
 ```mermaid
