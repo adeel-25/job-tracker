@@ -13,7 +13,6 @@ app.use(cors({ origin: process.env.CLIENT_URL || "http://localhost:5173" }));
 app.use(express.json());
 app.use(cookieParser());
 app.get("/api/health", (req, res) => res.json({ status: "ok" }));
-app.get("/api/debug-ip", (req, res) => res.json({ ip: req.ip, forwarded: req.headers["x-forwarded-for"] }));
 app.use("/api/auth", authRoutes);
 app.use("/api/applications", applicationRoutes);
 
